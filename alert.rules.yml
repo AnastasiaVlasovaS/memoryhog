@@ -1,0 +1,10 @@
+groups:
+  - name: cpu_alert
+    rules:
+      - alert: HighCpuUsage
+        expr: process_cpu_seconds_total > 0.8
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          description: "Высокая загрузка CPU на сервере"
